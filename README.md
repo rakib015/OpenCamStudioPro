@@ -2,54 +2,128 @@
   <img src="assets/logo.png" alt="OpenCam Studio Pro Logo" width="460"/>
 </p>
 
-# 🎥 OpenCam Studio Pro — Made by MOTAVAI
+<h1 align="center">OpenCam Studio Pro</h1>
 
-A **100% Offline, Private & Open-Source** studio webcam and microphone suite for Windows & Mobile. Turn any Android or iOS device into an ultra-low-latency 1080p/4K virtual webcam and microphone for Zoom, Discord, OBS, Google Meet, and Microsoft Teams—with **zero cloud servers, zero telemetry, and zero external data leaks**.
+<p align="center">
+  <strong>100% Offline, Private Studio Webcam &amp; Microphone Suite for Windows &amp; Android/iOS</strong><br/>
+  <em>Made by <strong>MOTAVAI</strong></em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/rakib015/OpenCamStudioPro/releases/tag/v1.0.0">
+    <img src="https://img.shields.io/github/v/release/rakib015/OpenCamStudioPro?style=for-the-badge&color=00c6ff&label=Download" alt="Latest Release"/>
+  </a>
+  <a href="https://github.com/rakib015/OpenCamStudioPro/actions/workflows/build-android.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/rakib015/OpenCamStudioPro/build-android.yml?style=for-the-badge&label=Android%20APK" alt="Android Build"/>
+  </a>
+  <img src="https://img.shields.io/badge/Privacy-100%25%20Offline-00ff88?style=for-the-badge" alt="100% Offline"/>
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Android%20%7C%20iOS-1f2533?style=for-the-badge" alt="Platforms"/>
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-ffb300?style=for-the-badge" alt="MIT License"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="#-downloads">Downloads</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#%EF%B8%8F-hotkeys">Hotkeys</a> •
+  <a href="#-troubleshooting">Troubleshooting</a>
+</p>
+
+---
+
+Turn any **Android** or **iOS** phone into an ultra-low-latency **1080p / 2K / 4K** virtual webcam and broadcast microphone for **Zoom, Discord, OBS, Google Meet, and Microsoft Teams**—with **zero cloud servers, zero telemetry, and zero watermarks**.
+
+---
+
+## 📦 Downloads
+
+Grab the latest ready-to-run binaries from [**GitHub Releases (v1.0.0)**](https://github.com/rakib015/OpenCamStudioPro/releases/tag/v1.0.0):
+
+| Platform | Package | Notes |
+| :--- | :--- | :--- |
+| **Windows (x64)** | [`OpenCamStudioPro-Windows-x64.zip`](https://github.com/rakib015/OpenCamStudioPro/releases/download/v1.0.0/OpenCamStudioPro-Windows-x64.zip) | Extract and run `OpenCamStudioPro.exe` (no Python required) |
+| **Android** | [`OpenCamMobile.apk`](https://github.com/rakib015/OpenCamStudioPro/releases/download/v1.0.0/OpenCamMobile.apk) | Native companion app — auto-accepts local TLS &amp; camera permissions |
+| **iOS / Any Browser** | Built-in Web Broadcaster | Scan the QR code in the desktop app with Safari or Chrome |
+
+---
+
+## ✨ Features
+
+| Category | Capabilities |
+| :--- | :--- |
+| **📡 Connections** | **Android APK**, **Browser QR (Wi-Fi)**, **Zero-Latency USB (ADB `localhost:8088`)**, &amp; **IP/DroidCam** scanner |
+| **⚡ Streaming** | Adaptive-bitrate **WebSocket HD** &amp; **WebRTC (H.264/VP8)** at **30 / 60 FPS** up to **4K UHD** |
+| **🧠 AI Studio** | **Green-Screen-Free AI Background Removal** (Portrait Bokeh, Custom Image, Studio Slate) + **Center Stage Face Tracking** |
+| **🎨 Color &amp; FX** | **3D `.cube` LUT Color Grading**, **Virtual Soft Ring Light**, **Chroma Key + Green Despill**, **Lower-Third Banners**, &amp; **Logo Watermark** |
+| **🎬 Multi-Cam** | **Cam 1**, **Cam 2** (2nd phone or PC webcam), **Picture-in-Picture (PiP)**, &amp; **Split Screen** |
+| **📜 Teleprompter** | Edit scripts on your PC keyboard and sync live scrolling &amp; speed straight to your phone screen |
+| **🎙️ Pro Audio** | 44.1 kHz PCM receiver with **Adaptive Noise Gate**, **Broadcast Peak Limiter**, &amp; 1-click **VB-Cable** routing |
+| **⏺️ Capture** | Synced **MP4 recording** (`FFmpeg` audio+video muxing) &amp; instant **PNG snapshots** |
 
 ---
 
 ## 🔒 Privacy & Local-First Guarantee
-- **100% Offline Local Processing**: Video, audio, AI background segmentation, and recordings never leave your local Wi-Fi or USB cable.
-- **No Accounts, No Cloud, No Tracking**: Uses locally generated self-signed TLS certificates (`certs/`, gitignored) and local WebSocket/WebRTC peer connections.
+
+- **100% Local Network Only**: Video, microphone audio, AI segmentation, and recordings never leave your Wi-Fi router or USB cable.
+- **No Accounts or Tracking**: Uses locally generated self-signed TLS certificates (`certs/`, gitignored) and direct peer connections.
 
 ---
 
-## ✨ Key Features
-- **3 Connection Modes**:
-  1. **Browser QR / Wi-Fi Mode**: Scan the QR code with Chrome/Safari (supports adaptive-bitrate **WebSocket HD** & **WebRTC H.264/VP8**).
-  2. **Zero-Latency USB Mode (ADB)**: Reverse-tethers `localhost:8088` over USB with zero SSL warnings and zero Wi-Fi stutter.
-  3. **Native Android Companion Project** (`android_app/`): Auto-accepts local certificates and camera/mic permissions without browser chrome.
-- **AI & Studio Suite**:
-  - **AI Background Removal (No Green Screen)**: Offline MediaPipe Selfie Segmentation (`models/selfie_segmenter.tflite`) for Portrait Bokeh, Studio Slate, or Custom Virtual Backgrounds.
-  - **Center Stage Face Tracking**: Smooth automatic pan & zoom following your face.
-  - **Cinema 3D `.cube` LUT Color Grading** + Virtual Soft Ring Light + Green Screen Chroma Key with despill.
-  - **Multi-Cam Scenes (`F1`–`F4`)**: Switch between Cam 1, Cam 2 (or PC webcam), Picture-in-Picture (PiP), and Split Screen.
-  - **Two-Way Teleprompter**: Edit scripts on your PC and sync live scrolling to your phone lens.
-- **Audio & Recording**:
-  - 44.1 kHz PCM audio with Adaptive Noise Gate, Broadcast Peak Limiter, and 1-click **VB-Cable** routing.
-  - Synced MP4 recording (`FFmpeg` audio+video muxing) and instant PNG snapshots.
+## 🚀 Quick Start
 
----
+### Option A: Ready-to-Run Binaries
+1. Download and extract [`OpenCamStudioPro-Windows-x64.zip`](https://github.com/rakib015/OpenCamStudioPro/releases/download/v1.0.0/OpenCamStudioPro-Windows-x64.zip), then open **`OpenCamStudioPro.exe`**.
+2. Install [`OpenCamMobile.apk`](https://github.com/rakib015/OpenCamStudioPro/releases/download/v1.0.0/OpenCamMobile.apk) on Android *(or scan the QR code in Chrome/Safari)* and tap **START STREAM**.
+3. Click **START VIRTUAL CAMERA** in the bottom dock and select **OBS Virtual Camera** in Zoom, Discord, Meet, or OBS.
 
-## 🚀 Quick Start (Windows)
-
+### Option B: Run from Source (Python 3.12)
 ```bash
-git clone https://github.com/<your-username>/OpenCamStudioPro.git
+git clone https://github.com/rakib015/OpenCamStudioPro.git
 cd OpenCamStudioPro
 pip install -r requirements.txt
 python gui.py
 ```
-Or simply double-click `run.bat`.
-
-### Build Standalone Windows `.exe`
-```bash
-build_exe.bat
-```
-Outputs to `dist/OpenCamStudioPro/OpenCamStudioPro.exe`.
-
-### Build Native Android App (`android_app/`)
-Open `android_app/` in **Android Studio** (or run `./gradlew assembleDebug` with Android SDK 34 installed) to generate the `.apk`.
+Or double-click `run.bat`. To build your own `.exe`, run `build_exe.bat`.
 
 ---
 
-**Created by MOTAVAI**
+## ⌨️ Hotkeys
+
+| Key | Action | Key | Action |
+| :---: | :--- | :---: | :--- |
+| **`F1`** | Switch to **Cam 1** | **`F5`** | Instant **PNG Snapshot** |
+| **`F2`** | Switch to **Cam 2** | **`F6`** | Start / Stop **MP4 Recording** |
+| **`F3`** | **Picture-in-Picture (PiP)** | **`F7`** | **Mute / Unmute** Mic |
+| **`F4`** | **Split Screen** | **`F8`** | Start / Stop **Virtual Camera** |
+
+---
+
+## 🛠️ Troubleshooting
+
+<details>
+<summary><strong>Phone shows <code>ERR_TOO_MANY_RETRIES</code> or cannot reach PC</strong></summary>
+
+- Turn **OFF** any active **VPN / AdGuard / 1.1.1.1 WARP** on your phone so local LAN (`192.168.x.x`) traffic isn't routed to the internet.
+- Ensure your PC and phone are on the same Wi-Fi router and Windows Firewall allows TCP port `8080`.
+- Or use **USB Cable Mode**: enable USB Debugging, click **Tether Zero-Install Browser via USB**, and open `http://localhost:8088` (bypasses VPNs and SSL warnings).
+</details>
+
+<details>
+<summary><strong>Chrome shows <code>ERR_LOCAL_NETWORK_PERMISSION_MISSING</code></strong></summary>
+
+- Tap **Continue ➔ Allow** on Chrome's *"Connect to nearby devices?"* prompt, or enable **Nearby devices** in **Phone Settings ➔ Apps ➔ Chrome ➔ Permissions**.
+</details>
+
+<details>
+<summary><strong>Building the Android APK locally</strong></summary>
+
+Open `android_app/` in **Android Studio** (SDK 34, JDK 17) or let the included [GitHub Actions workflow](.github/workflows/build-android.yml) build it automatically on push.
+</details>
+
+---
+
+<p align="center">
+  <strong>Created by MOTAVAI</strong> • 100% Free, Offline &amp; Open Source
+</p>
