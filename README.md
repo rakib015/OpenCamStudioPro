@@ -25,6 +25,7 @@
 
 <p align="center">
   <a href="#-downloads">Downloads</a> •
+  <a href="#-architecture">Architecture</a> •
   <a href="#-features">Features</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#%EF%B8%8F-hotkeys">Hotkeys</a> •
@@ -68,6 +69,45 @@ Grab the latest ready-to-run binaries from [**GitHub Releases (v1.0.0)**](https:
 
 - **100% Local Network Only**: Video, microphone audio, AI segmentation, and recordings never leave your Wi-Fi router or USB cable.
 - **No Accounts or Tracking**: Uses locally generated self-signed TLS certificates (`certs/`, gitignored) and direct peer connections.
+- See [SECURITY.md](SECURITY.md) for our privacy & security architecture.
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    Phone["📱 Phone (APK / Browser)"] -->|Wi-Fi HTTPS/WebRTC :8080| Server["🌐 MobileServer (aiohttp + aiortc)"]
+    Phone -->|USB ADB :8088| Server
+    Server -->|Latest-Frame Queue| Video["🎞️ VideoEngine (OpenCV + MediaPipe AI + 3D LUT)"]
+    Server -->|44.1kHz PCM| Audio["🎙️ AudioEngine (Noise Gate + Limiter)"]
+    Video --> Preview["🖥️ PySide6 Studio GUI"]
+    Video --> VCam["📷 OBS Virtual Camera (Zoom / Discord / OBS)"]
+    Audio --> VB["🔊 Speakers / VB-Cable Virtual Mic"]
+    Video & Audio --> MP4["⏺️ FFmpeg Synced MP4 + Snapshots"]
+```
+
+<details>
+<summary><strong>📁 Project Structure</strong></summary>
+
+```text
+OpenCamStudioPro/
+├── gui.py                 # PySide6 Studio UI, hotkeys, system tray & action dock
+├── video_engine.py        # Multi-cam compositing, MediaPipe AI segmentation, 3D LUTs & recording
+├── audio_engine.py        # 44.1 kHz PCM receiver, noise gate, limiter & VB-Cable detection
+├── server.py              # Dual HTTPS (:8080) / HTTP (:8088) server, WebSocket & WebRTC
+├── mobile.html            # Adaptive-bitrate mobile web broadcaster & teleprompter
+├── adb_helper.py          # 1-click ADB USB port & reverse forwarding
+├── cert_gen.py            # Local self-signed TLS certificate generator
+├── scanner.py             # Multi-threaded LAN camera discovery
+├── config.py              # Persistent JSON settings
+├── build_exe.bat          # Standalone Windows .exe builder (PyInstaller)
+├── run.bat                # Windows launcher
+├── assets/                # Brand logo & transparent app/EXE icons
+├── models/                # Offline MediaPipe Selfie Segmentation & Haar Cascade models
+└── android_app/           # Native Android companion app (Gradle / Java)
+```
+</details>
 
 ---
 
@@ -123,6 +163,10 @@ Open `android_app/` in **Android Studio** (SDK 34, JDK 17) or let the included [
 </details>
 
 ---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md) before opening a pull request.
 
 <p align="center">
   <strong>Created by MOTAVAI</strong> • 100% Free, Offline &amp; Open Source
