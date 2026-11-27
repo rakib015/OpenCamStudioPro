@@ -1,0 +1,23 @@
+# Private / Local Runtime Data (Never upload to GitHub)
+certs/
+recordings/
+settings.json
+*.log
+launch_out.txt
+launch_err.txt
+
+# Python & PyInstaller Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.spec
+
+# Android Build Artifacts
+android_app/.gradle/
+android_app/local.properties
+android_app/app/build/
+android_app/build/
+*.apk
+*.aab
