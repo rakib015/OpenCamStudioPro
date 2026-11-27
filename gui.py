@@ -989,7 +989,17 @@ class MainWindow(QMainWindow):
         QShortcut(QKeySequence("F8"), self, self._toggle_virtual_camera)
 
     def _setup_tray(self):
-        icon = self.windowIcon()
+        base_dir = getattr(sys, '_MEIPASS', os.path.dirname(__file__))
+        icon = QIcon()
+        for rel in (os.path.join("assets", "icon.ico"), os.path.join("assets", "icon.png")):
+            cand = os.path.join(base_dir, rel)
+            if os.path.isfile(cand):
+                icon = QIcon(cand)
+                if not icon.isNull():
+                    self.setWindowIcon(icon)
+                    break
+        if icon.isNull():
+            icon = self.windowIcon()
         if icon.isNull():
             from PySide6.QtGui import QPainter, QPolygon
             from PySide6.QtCore import QPoint

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="OpenCam Studio Pro Logo" width="460"/>
+</p>
+
 # 🎥 OpenCam Studio Pro — Made by MOTAVAI
 
 A **100% Offline, Private & Open-Source** studio webcam and microphone suite for Windows & Mobile. Turn any Android or iOS device into an ultra-low-latency 1080p/4K virtual webcam and microphone for Zoom, Discord, OBS, Google Meet, and Microsoft Teams—with **zero cloud servers, zero telemetry, and zero external data leaks**.

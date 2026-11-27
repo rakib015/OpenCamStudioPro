@@ -8,8 +8,10 @@ if not %errorlevel%==0 set PY_CMD="%LOCALAPPDATA%\Programs\Python\Python312\pyth
 
 %PY_CMD% -m PyInstaller ^
   --noconfirm --onedir --windowed --name "OpenCamStudioPro" ^
+  --icon "assets\icon.ico" ^
   --add-data "mobile.html;." ^
   --add-data "models;models" ^
+  --add-data "assets;assets" ^
   --hidden-import "pyvirtualcam" ^
   --hidden-import "sounddevice" ^
   --hidden-import "mediapipe" ^
